@@ -74,6 +74,7 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 <div id="tip"></div>
 <div class="note">Biểu đồ, bản đồ nhiệt và dòng tiền tự cập nhật trong giờ giao dịch (10–15 giây một lần). Không phải khuyến nghị đầu tư.</div>
 </main>
+<script src="hose_meta.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
 <script>
 {
@@ -203,7 +204,7 @@ async function tick(){if(!main)return;try{
 /* ---------- Bản đồ nhiệt HOSE (trực tiếp) ---------- */
 const IC={"0500":"Dầu khí","1300":"Hóa chất","1700":"Tài nguyên Cơ bản","2300":"Xây dựng và Vật liệu","2700":"Hàng & Dịch vụ Công nghiệp","3300":"Ô tô và phụ tùng","3500":"Thực phẩm và đồ uống","3700":"Hàng cá nhân & Gia dụng","4500":"Y tế","5300":"Bán lẻ","5500":"Truyền thông","5700":"Du lịch và Giải trí","6500":"Viễn thông","7500":"Điện, nước & xăng dầu khí đốt","8300":"Ngân hàng","8500":"Bảo hiểm","8600":"Bất động sản","8700":"Dịch vụ tài chính","9500":"Công nghệ Thông tin"};
 const F4="https://api-finfo.vndirect.com.vn/v4/";
-let HM={mode:"mc",grp:{},nm:{},mc:{},px:{},tm:"",ok:false},hmLay="";
+let HM={mode:"mc",grp:{},nm:{},sh:{},mc:{},px:{},tm:"",ok:false},hmLay="";
 const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 function hcol(p,f){if(f==1)return"#9b4dbd";if(f==-1)return"#2f9bc4";if(Math.abs(p)<5e-5)return"#d9b13f";const t=Math.min(Math.abs(p)/.05,1),a=p>0?[168,214,186]:[241,172,163],b=p>0?[26,128,84]:[196,48,40];return`rgb(${a.map((c,k)=>Math.round(c+(b[k]-c)*t))})`}
 $("hmlg").innerHTML=[["Sàn",0,-1],["−5%",-.05],["−3%",-.03],["−1%",-.01],["Tham chiếu",0],["+1%",.01],["+3%",.03],["+5%",.05],["Trần",0,1]].map(q=>`<span style="background:${hcol(q[1],q[2])}">${q[0]}</span>`).join("");
@@ -211,17 +212,13 @@ function sqz(v0,x,y,w,h){const out=[],tot=v0.reduce((a,b)=>a+b,0);if(!tot)return
  const worst=(r,s)=>{const l=Math.min(w,h),mx=Math.max(...r),mn=Math.min(...r);return Math.max(l*l*mx/(s*s),s*s/(l*l*mn))};
  while(i<v.length){let row=[v[i]],s=v[i],j=i+1;while(j<v.length){const r2=[...row,v[j]],s2=s+v[j];if(worst(r2,s2)<=worst(row,s)){row=r2;s=s2;j++}else break}
   if(w>=h){const cw=s/h;let cy=y;row.forEach(a=>{const ch=a/cw;out.push([x,cy,cw,ch]);cy+=ch});x+=cw;w-=cw}else{const rh=s/w;let cx=x;row.forEach(a=>{const aw=a/rh;out.push([cx,y,aw,rh]);cx+=aw});y+=rh;h-=rh}i=j}return out}
-async function hmInit(){const [ic,st]=await Promise.all([getJ(F4+"industry_classification?q=industryLevel:2&size=100"),getJ(F4+"stocks?q=floor:HOSE~type:STOCK&fields=code,shortName&size=1000")]);
- ic.data.forEach(x=>(x.codeList||"").split(",").forEach(c=>HM.grp[c]=IC[x.industryCode]||x.vietnameseName));st.data.forEach(x=>HM.nm[x.code]=x.shortName||"");
- const codes=st.data.map(x=>x.code),ps=[];for(let i=0;i<codes.length;i+=60)ps.push(getJ(F4+"ratios/latest?filter=ratioCode:MARKETCAP&where=code:"+codes.slice(i,i+60).join(",")+"&order=reportDate&fields=code,value&size=100"));
- (await Promise.all(ps)).forEach(j=>j.data.forEach(r=>HM.mc[r.code]=r.value/1e9));
- HM.ok=true}
+async function hmInit(){const M=window.HMETA;if(!M)throw new Error("meta");for(const c in M.t){const t=M.t[c];HM.grp[c]=M.g[t[0]];HM.nm[c]=t[1];HM.sh[c]=t[2]}HM.ok=true}
 async function hmTick(){if(!HM.ok)return;const j=await getJ(F4+"stock_prices?sort=date:desc&q=floor:HOSE~type:STOCK&size=1000&page=1&fields=code,date,time,close,adClose,pctChange,nmValue,ceilingPrice,floorPrice");
  const d=j.data.reduce((m,r)=>r.date>m?r.date:m,"");HM.px={};let tm="";
- j.data.forEach(r=>{if(r.date!=d||HM.px[r.code])return;HM.px[r.code]={p:(r.pctChange||0)/100,pr:r.adClose,gt:(r.nmValue||0)/1e9,f:r.close>=r.ceilingPrice?1:r.close<=r.floorPrice?-1:0};if(r.time>tm)tm=r.time});
+ j.data.forEach(r=>{if(r.date!=d||HM.px[r.code])return;if(HM.sh[r.code])HM.mc[r.code]=HM.sh[r.code]*r.adClose*1000/1e9;HM.px[r.code]={p:(r.pctChange||0)/100,pr:r.adClose,gt:(r.nmValue||0)/1e9,f:r.close>=r.ceilingPrice?1:r.close<=r.floorPrice?-1:0};if(r.time>tm)tm=r.time});
  HM.tm=`Phiên ${d.split("-").reverse().join("/")} · lúc ${tm.slice(0,5)}`;hmDraw()}
 function hmDraw(force){const el=$("hm"),W=el.clientWidth,H=el.clientHeight,G={};$("hmtm").textContent=HM.tm;
- for(const c in HM.px){const q=HM.px[c],sz=HM.mode=="mc"?HM.mc[c]:q.gt;if(!(sz>0))continue;const g=HM.grp[c]||"Khác";(G[g]=G[g]||[]).push({c,...q,mc:HM.mc[c],v:sz})}
+ for(const c in HM.px){if(!HM.sh[c])continue;const q=HM.px[c],sz=HM.mode=="mc"?HM.mc[c]:q.gt;if(!(sz>0))continue;const g=HM.grp[c]||"Khác";(G[g]=G[g]||[]).push({c,...q,mc:HM.mc[c],v:sz})}
  let gs=Object.entries(G).map(([g,it])=>({g,it:it.sort((a,b)=>b.v-a.v),v:it.reduce((a,b)=>a+b.v,0)})).sort((a,b)=>b.v-a.v);
  const key=HM.mode+W+H+gs.map(g=>g.g+g.it.map(t=>t.c).join()).join("|");
  if(!force&&key==hmLay){/* chỉ đổi màu và số */gs.forEach(g=>g.it.forEach(t=>{const e=el.querySelector(`[data-c="${t.c}"]`);if(!e)return;e.style.background=hcol(t.p,t.f);const i=e.querySelector("i");if(i)i.textContent=(t.p>0?"+":"")+nf(t.p*100)+"%"}));return}
