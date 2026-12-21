@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biểu đồ thị trường · Trung Anh Invest</title>
+<style>
+:root{--bg:#fbf8f4;--card:#fffefc;--tx:#2b2420;--mu:#8a7d72;--bd:#efe6dc;--ac:#c05a30;--up:#26a17b;--dn:#e0483e;--ref:#c9a227;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1613;--card:#251d19;--tx:#f1e7dd;--mu:#a2907f;--bd:#3a2e27;--ac:#e08a5c;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Aptos,"Segoe UI",Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--bd);background:var(--card)}
+header b{color:var(--ac);font-size:18px;letter-spacing:.02em}
+#st{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:6px}#st i{width:8px;height:8px;border-radius:50%;background:var(--mu)}#st.on i{background:var(--up);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+main{max-width:1500px;margin:0 auto;padding:14px}
+.w{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--bd)}
+.g{display:flex;flex-wrap:wrap;gap:4px}
+.g button{font:inherit;font-size:12px;padding:5px 10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:6px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:30px}
+.g button.on{background:var(--ac);border-color:var(--ac);color:#fff}.g button i{width:8px;height:8px;border-radius:50%;background:var(--dot)}.g button.on i{box-shadow:0 0 0 1.5px #fff}
+.g button:disabled{opacity:.4;cursor:default}
+.sp{width:1px;height:22px;background:var(--bd);margin:0 4px}
+.b{display:grid;grid-template-columns:minmax(0,1fr) 280px}
+.m{position:relative;border-right:1px solid var(--bd)}
+#lg{position:absolute;left:12px;top:8px;z-index:3;font-size:12px;line-height:1.6;pointer-events:none;color:var(--mu)}#lg b{color:var(--tx);font-size:13px}#lg i{font-style:normal;margin:0 6px 0 2px;font-weight:600;color:var(--tx)}
+#c{position:relative;height:calc(100vh - 290px);min-height:380px}
+.wm{position:absolute;inset:0;pointer-events:none;opacity:.07;background:url(data:image/png;base64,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) center 55%/min(230px,45%) auto no-repeat;z-index:2}
+.c2{height:130px;border-top:1px solid var(--bd)}.c2[hidden]{display:none}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid var(--bd)}
+#tm{font-size:12px;color:var(--mu)}
+.sd{padding:14px 16px}
+.nm{font-weight:700;font-size:14px}.px{font-size:32px;font-weight:700;line-height:1.2;margin-top:4px}.ch{font-size:14px;font-weight:600;margin-bottom:12px}
+#mini{height:120px;margin:0 -4px 10px}
+.stt{font-size:12px;font-weight:700;color:var(--mu);letter-spacing:.04em;margin:6px 0 4px}
+.r{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--bd)}.r span{color:var(--mu)}.r b{font-weight:600}
+.src{font-size:11px;color:var(--mu);text-align:right;margin-top:8px}
+.note{font-size:12px;color:var(--mu);margin:10px 2px}
+@media(max-width:900px){.b{grid-template-columns:1fr}.m{border-right:0}#c{height:400px}.sd{border-top:1px solid var(--bd)}}
+</style>
+</head>
+<body>
+<header><b>TRUNG ANH INVEST</b><span id="st"><i></i><span id="stt">Đang kết nối…</span></span></header>
+<main>
+<div class="w">
+ <div class="bar" id="bar"></div>
+ <div class="b">
+  <div class="m"><div id="lg"></div><div id="c"><div class="wm"></div></div><div class="c2" id="rsi" hidden></div><div class="c2" id="macd" hidden></div>
+   <div class="ft"><div class="g" id="rg"></div><span id="tm"></span></div></div>
+  <div class="sd" id="sd"></div>
+ </div>
+</div>
+<div class="note">Giá tự cập nhật mỗi 10 giây trong giờ giao dịch. Không phải khuyến nghị đầu tư.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+<script>
+{
+const API="https://api-finfo.vndirect.com.vn/v4/vnmarket_prices",DC="https://dchart-api.vndirect.com.vn/dchart/history";
+const SYM=[["VNINDEX","VN-Index"],["VN30","VN30"],["HNX","HNX-Index"],["UPCOM","UPCoM"]];
+const TF=[["1","1p"],["5","5p"],["15","15p"],["60","1 giờ"],["D","Ngày"],["W","Tuần"],["M","Tháng"]];
+const IND=[["ma20","MA20","#e08a2e"],["ma50","MA50","#3d7f8a"],["ma200","MA200","#8a5ca8"],["ema20","EMA20","#c0392b"],["bb","Bollinger","#7a8ea8"],["vol","Khối lượng"],["rsi","RSI 14"],["macd","MACD"]];
+const RG=[["1d","1 ngày",0,1],["5d","5 ngày",0,5],["1m","1 tháng",1],["3m","3 tháng",3],["6m","6 tháng",6],["1y","1 năm",12],["3y","3 năm",36],["5y","5 năm",60],["all","Tất cả",0]];
+let S={s:"VNINDEX",tf:"D",rg:"1y",log:false,ind:{ma20:1,ma50:1,vol:1,rsi:0,macd:0}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("tai-bd")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("tai-bd",JSON.stringify(S))}catch(e){}};
+const $=i=>document.getElementById(i),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const UP=()=>css("--up"),DN=()=>css("--dn");
+const nf=(v,d=2)=>v==null||isNaN(v)?"—":Number(v).toLocaleString("vi-VN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const bn=v=>v==null||isNaN(v)?"—":Math.round(v).toLocaleString("vi-VN");
+let D={},INTRA={},intraOK=null,CH=[],last=null;
+
+/* ---------- dữ liệu ---------- */
+async function getJ(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
+async function hist(code){if(D[code])return D[code];
+ const j=await getJ(`${API}?sort=date&q=code:${code}~date:gte:2017-01-01&size=5000&page=1`);
+ const rows=j.data.sort((a,b)=>a.date<b.date?-1:1);return D[code]=rows}
+async function intra(code,res){const k=code+res;const to=Math.floor(Date.now()/1e3),from=to-86400*(res=="1"?7:res=="5"?30:res=="15"?60:180);
+ const j=await getJ(`${DC}?resolution=${res}&symbol=${code}&from=${from}&to=${to}`);if(j.s!="ok"||!j.t)throw new Error("no data");
+ return INTRA[k]=j.t.map((t,i)=>({time:t+7*3600,open:j.o[i],high:j.h[i],low:j.l[i],close:j.c[i],vol:j.v[i]}))}
+function agg(rows,tf){const o=[];for(const r of rows){const t=r.date;let k=t;
+  if(tf=="M")k=t.slice(0,7);else if(tf=="W"){const d=new Date(t+"T00:00:00Z");d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);k=d.toISOString().slice(0,10)}
+  const b=o.length&&o[o.length-1].k==k?o[o.length-1]:null,v=r.accumulatedVol||0;
+  if(!b)o.push({k,time:tf=="M"?k+"-01":k,open:r.open||r.close,high:r.high||r.close,low:r.low||r.close,close:r.close,vol:v});
+  else{b.high=Math.max(b.high,r.high||r.close);b.low=Math.min(b.low,r.low||r.close);b.close=r.close;b.vol+=v}}return o}
+
+/* ---------- chỉ báo ---------- */
+const sma=(a,n)=>{let s=0;return a.map((v,i)=>{s+=v;if(i>=n)s-=a[i-n];return i>=n-1?s/n:null})};
+const ema=(a,n)=>{const k=2/(n+1);let e=null;return a.map((v,i)=>{if(v==null)return null;if(e==null){const seg=a.slice(0,i+1).filter(x=>x!=null);if(seg.length<n)return null;e=seg.slice(-n).reduce((p,q)=>p+q,0)/n;return e}e=v*k+e*(1-k);return e})};
+const sd=(a,n,m)=>a.map((_,i)=>{if(m[i]==null)return null;let s=0;for(let j=i-n+1;j<=i;j++)s+=(a[j]-m[i])**2;return Math.sqrt(s/n)});
+function rsi(a,n){const o=[null];let g=0,l=0;for(let i=1;i<a.length;i++){const d=a[i]-a[i-1],u=Math.max(d,0),w=Math.max(-d,0);
+ if(i<=n){g+=u;l+=w;if(i==n){g/=n;l/=n}o.push(i==n?(l==0?100:100-100/(1+g/l)):null)}else{g=(g*(n-1)+u)/n;l=(l*(n-1)+w)/n;o.push(l==0?100:100-100/(1+g/l))}}return o}
+const line=(B,v)=>B.map((b,i)=>v[i]==null?{time:b.time}:{time:b.time,value:+v[i].toFixed(3)});
+
+/* ---------- thanh công cụ ---------- */
+function chips(key,arr,multi){return `<div class="g">${arr.map(x=>{const on=multi?S.ind[x[0]]:S[key]==x[0],dis=key=="tf"&&/^\d/.test(x[0])&&intraOK===false;
+ return `<button data-k="${key}" data-v="${x[0]}" class="${on?"on":""}" ${dis?"disabled title=\"Nguồn nến phút chưa truy cập được\"":""} ${x[2]&&multi?`style="--dot:${x[2]}"`:""}>${x[2]&&multi?"<i></i>":""}${x[1]}</button>`}).join("")}</div>`}
+function bar(){$("bar").innerHTML=chips("s",SYM)+'<span class="sp"></span>'+chips("tf",TF)+'<span class="sp"></span>'+chips("ind",IND,1)+
+ `<span class="sp"></span><div class="g"><button data-k="log" class="${S.log?"on":""}">Thang log</button><button data-k="fs" title="Toàn màn hình">⛶</button></div>`;
+ const intr=/^\d/.test(S.tf);$("rg").innerHTML=chips("rg",RG.filter(x=>intr?x[3]||x[0]=="all":!x[3]))}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b||b.disabled)return;const k=b.dataset.k,v=b.dataset.v;
+ if(k=="fs"){const w=document.querySelector(".w");(document.fullscreenElement?document.exitFullscreen():w.requestFullscreen()).catch(()=>{});return}
+ if(k=="ind")S.ind[v]=!S.ind[v];else if(k=="log")S.log=!S.log;else{S[k]=v;if(k=="tf")S.rg=/^\d/.test(v)?"1d":"1y"}
+ save();draw()});
+
+/* ---------- cột thông tin ---------- */
+function side(r,prev){const nm=SYM.find(q=>q[0]==S.s)[1],ch=r.close-prev,col=ch>=0?UP():DN(),pct=prev?ch/prev*100:0;
+ const rows=[["Tham chiếu",nf(prev)],["Mở cửa",nf(r.open)],["Thấp – Cao",nf(r.low)+" – "+nf(r.high)],["KL khớp lệnh",bn(r.nmVolume)],["KL thỏa thuận",bn(r.ptVolume)],["Tổng KL",bn(r.accumulatedVol)],
+  ["GT khớp lệnh (tỷ)",bn(r.nmValue/1e9)],["GT thỏa thuận (tỷ)",bn(r.ptValue/1e9)],["Tổng GT (tỷ)",bn(r.accumulatedVal/1e9)],
+  ["Tăng / Giảm",`<span style="color:${UP()}">${r.advances|0}</span> / <span style="color:${DN()}">${r.declines|0}</span>`],["Đứng giá",r.noChange|0],["Trần / Sàn",(r.ceilingStocks|0)+" / "+(r.floorStocks|0)]];
+ $("sd").innerHTML=`<div class="nm">Chỉ số ${nm}</div><div class="px" style="color:${col}">${nf(r.close)}</div><div class="ch" style="color:${col}">${ch>=0?"+":""}${nf(ch)} / ${ch>=0?"+":""}${nf(pct)}%</div><div id="mini"></div>
+ <div class="stt">GIAO DỊCH</div>${rows.map(x=>`<div class="r"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}<div class="src">Nguồn: HOSE, HNX, VNDirect, Trung Anh Invest tổng hợp</div>`;
+ $("tm").textContent=`Phiên ${r.date.split("-").reverse().join("/")} · lúc ${(r.time||"").slice(0,8)}`;
+ miniDraw(prev)}
+async function miniDraw(prev){const el=$("mini");if(!el)return;let B=INTRA[S.s+"1"];
+ if(!B&&intraOK!==false){try{B=await intra(S.s,"1");intraOK=true}catch(e){intraOK=false;bar()}}
+ if(!B||!$("mini")){if($("mini"))$("mini").style.display="none";return}const day=new Date((B[B.length-1].time)*1e3).toISOString().slice(0,10),T=B.filter(b=>new Date(b.time*1e3).toISOString().slice(0,10)==day);
+ const L=LightweightCharts,c=L.createChart(el,{autoSize:true,layout:{background:{type:"solid",color:"transparent"},textColor:css("--mu"),fontSize:10,attributionLogo:false},grid:{vertLines:{visible:false},horzLines:{visible:false}},rightPriceScale:{visible:false},timeScale:{visible:false},handleScroll:false,handleScale:false,crosshair:{vertLine:{visible:false},horzLine:{visible:false}}});
+ const up=T[T.length-1].close>=prev,col=up?UP():DN(),a=c.addAreaSeries({lineColor:col,topColor:col+"44",bottomColor:col+"05",lineWidth:2,priceLineVisible:false,lastValueVisible:false});
+ a.setData(T.map(b=>({time:b.time,value:b.close})));a.createPriceLine({price:prev,color:css("--ref"),lineStyle:2,lineWidth:1,axisLabelVisible:false});c.timeScale().fitContent()}
+
+/* ---------- vẽ ---------- */
+function kill(){CH.forEach(c=>{try{c.remove()}catch(e){}});CH=[]}
+let main=null,cs=null,vs=null,lines={};
+async function draw(){bar();kill();const L=LightweightCharts;let B,rows;
+ try{rows=await hist(S.s)}catch(e){$("stt").textContent="Không lấy được dữ liệu: "+e.message;return}
+ const intr=/^\d/.test(S.tf);
+ if(intr){try{B=INTRA[S.s+S.tf]||await intra(S.s,S.tf);intraOK=true}catch(e){intraOK=false;S.tf="D";S.rg="1y";save();return draw()}}
+ else B=agg(rows,S.tf);
+ const C=B.map(b=>b.close),mu=css("--mu"),bd=css("--bd"),up=UP(),dn=DN();
+ const base={autoSize:true,layout:{background:{type:"solid",color:"transparent"},textColor:mu,fontSize:11,fontFamily:"Aptos,Segoe UI,Arial,sans-serif"},grid:{vertLines:{color:bd},horzLines:{color:bd}},crosshair:{mode:0},
+  rightPriceScale:{borderColor:bd,minimumWidth:72},timeScale:{borderColor:bd,rightOffset:4,minBarSpacing:.5,timeVisible:intr,secondsVisible:false},localization:{locale:"vi-VN",priceFormatter:p=>nf(p)}};
+ main=L.createChart($("c"),{...base,rightPriceScale:{borderColor:bd,minimumWidth:72,mode:S.log?1:0,scaleMargins:{top:.06,bottom:S.ind.vol?.22:.06}}});CH.push(main);
+ cs=main.addCandlestickSeries({upColor:up,downColor:dn,borderUpColor:up,borderDownColor:dn,wickUpColor:up,wickDownColor:dn});
+ cs.setData(B.map(b=>({time:b.time,open:b.open,high:b.high,low:b.low,close:b.close})));lines={};
+ for(const q of IND){if(!S.ind[q[0]]||!q[2]||q[0]=="bb")continue;const v=q[0]=="ema20"?ema(C,20):sma(C,+q[0].slice(2));
+  const ls=main.addLineSeries({color:q[2],lineWidth:1.5,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});ls.setData(line(B,v));lines[q[1]]=[ls,q[2]]}
+ if(S.ind.bb){const m=sma(C,20),d=sd(C,20,m),bc="#7a8ea8";[["BB trên",m.map((v,i)=>v==null?null:v+2*d[i])],["BB giữa",m],["BB dưới",m.map((v,i)=>v==null?null:v-2*d[i])]].forEach((q,j)=>{
+  const ls=main.addLineSeries({color:bc,lineWidth:1,lineStyle:j==1?2:0,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});ls.setData(line(B,q[1]));if(j!=1)lines[q[0]]=[ls,bc]})}
+ vs=null;if(S.ind.vol){vs=main.addHistogramSeries({priceScaleId:"vol",priceFormat:{type:"volume"},lastValueVisible:false,priceLineVisible:false});main.priceScale("vol").applyOptions({scaleMargins:{top:.82,bottom:0}});
+  vs.setData(B.map(b=>({time:b.time,value:b.vol,color:(b.close>=b.open?up:dn)+"66"})))}
+ const subs=[];
+ const sub=(id,on,build)=>{const el=$(id);el.hidden=!on;if(!on)return;const c=L.createChart(el,{...base,layout:{...base.layout,attributionLogo:false},timeScale:{visible:false,rightOffset:4,minBarSpacing:.5}});CH.push(c);c.__s=build(c);subs.push(c)};
+ sub("rsi",S.ind.rsi,c=>{const r=c.addLineSeries({color:"#8a5ca8",lineWidth:1.5,priceLineVisible:false});r.setData(line(B,rsi(C,14)));[70,30].forEach(v=>r.createPriceLine({price:v,color:mu,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:""}));return r});
+ sub("macd",S.ind.macd,c=>{const f=ema(C,12),g=ema(C,26),mv=f.map((v,i)=>v==null||g[i]==null?null:v-g[i]),sg=ema(mv,9);
+  const h=c.addHistogramSeries({priceLineVisible:false,lastValueVisible:false});h.setData(B.map((b,i)=>mv[i]==null||sg[i]==null?{time:b.time}:{time:b.time,value:mv[i]-sg[i],color:(mv[i]-sg[i]>=0?up:dn)+"99"}));
+  const a=c.addLineSeries({color:"#3d7f8a",lineWidth:1.5,priceLineVisible:false,lastValueVisible:false});a.setData(line(B,mv));
+  const s2=c.addLineSeries({color:"#e08a2e",lineWidth:1.5,priceLineVisible:false,lastValueVisible:false});s2.setData(line(B,sg));return a});
+ main.timeScale().subscribeVisibleLogicalRangeChange(r=>{if(r)subs.forEach(c=>c.timeScale().setVisibleLogicalRange(r))});
+ const rg=RG.find(q=>q[0]==S.rg);
+ if(rg&&(rg[2]||rg[3])){let from;if(rg[3]){const days=[...new Set(B.map(b=>new Date(b.time*1e3).toISOString().slice(0,10)))];const d0=days[Math.max(0,days.length-rg[3])];from=B.findIndex(b=>new Date(b.time*1e3).toISOString().slice(0,10)>=d0)}
+  else{const dd=new Date(B[B.length-1].time+"T00:00:00Z");dd.setUTCMonth(dd.getUTCMonth()-rg[2]);const f=dd.toISOString().slice(0,10);from=B.findIndex(b=>b.time>=f)}
+  main.timeScale().setVisibleLogicalRange({from:Math.max(0,from-.5),to:B.length+3})}else main.timeScale().fitContent();
+ const nm=SYM.find(q=>q[0]==S.s)[1],tfn=TF.find(q=>q[0]==S.tf)[1];
+ const fmtT=t=>typeof t=="number"?new Date(t*1e3).toISOString().slice(0,16).replace("T"," ").split(" ").map((x,i)=>i?x:x.split("-").reverse().join("/")).join(" "):t.split("-").reverse().join("/");
+ const show=i=>{const b=B[i];if(!b)return;const p=i?B[i-1].close:b.open,ch=b.close-p,col=ch>=0?up:dn;
+  let o=`<b>${nm} · ${tfn}</b> <span>${fmtT(b.time)}</span> O<i style="color:${col}">${nf(b.open)}</i> H<i style="color:${col}">${nf(b.high)}</i> L<i style="color:${col}">${nf(b.low)}</i> C<i style="color:${col}">${nf(b.close)}</i> <i style="color:${col}">${ch>=0?"+":""}${nf(ch)} (${ch>=0?"+":""}${nf(ch/p*100)}%)</i>`+(S.ind.vol?` KL<i>${bn(b.vol)}</i>`:"");
+  const ks=Object.keys(lines);if(ks.length)o+="<br>"+ks.map(k=>`<span style="color:${lines[k][1]}">${k}</span>`).join(" · ");$("lg").innerHTML=o};
+ show(B.length-1);
+ main.subscribeCrosshairMove(p=>{if(!p||p.logical==null||p.logical<0||p.logical>=B.length){show(B.length-1);return}show(Math.round(p.logical));
+  subs.forEach(c=>{try{p.time&&c.__s?c.setCrosshairPosition(0,p.time,c.__s):c.clearCrosshairPosition()}catch(e){}})});
+ main.__B=B;main.__show=show;
+ const r=rows[rows.length-1],prev=rows[rows.length-2].close;side(r,prev);last=r}
+
+/* ---------- cập nhật trực tiếp ---------- */
+function inSession(){const n=new Date(Date.now()+7*3600e3),d=n.getUTCDay(),m=n.getUTCHours()*60+n.getUTCMinutes();return d>0&&d<6&&m>=540&&m<=905}
+async function tick(){if(!main)return;try{
+ const j=await getJ(`${API}?sort=date&q=code:${S.s}&size=1&page=1`),r=j.data[0];if(!r)return;
+ $("st").className="on";$("stt").textContent=inSession()?"Trực tiếp":"Ngoài giờ giao dịch";
+ const rows=D[S.s];if(!rows)return;
+ if(rows[rows.length-1].date==r.date)rows[rows.length-1]=r;else rows.push(r);
+ if(last&&last.time==r.time&&last.date==r.date)return;last=r;
+ const B=main.__B,intr=/^\d/.test(S.tf);
+ if(!intr){const nb=agg(rows.slice(-40),S.tf).pop();const b=B[B.length-1];
+  if(b.time==nb.time||(S.tf!="D"&&b.k==nb.k)){Object.assign(b,{high:nb.high,low:nb.low,close:nb.close,vol:nb.vol,open:b.time==nb.time?nb.open:b.open})}else B.push(nb);
+  const z=B[B.length-1];cs.update({time:z.time,open:z.open,high:z.high,low:z.low,close:z.close});vs&&vs.update({time:z.time,value:z.vol,color:(z.close>=z.open?UP():DN())+"66"})}
+ else{const z=B[B.length-1];z.close=r.close;z.high=Math.max(z.high,r.close);z.low=Math.min(z.low,r.close);cs.update({time:z.time,open:z.open,high:z.high,low:z.low,close:z.close})}
+ main.__show(B.length-1);side(r,rows[rows.length-2].close)}catch(e){$("st").className="";$("stt").textContent="Mất kết nối, đang thử lại…"}}
+draw().then(()=>{tick();setInterval(()=>{if(!document.hidden)tick()},10000)});
+}
+</script>
+</body>
+</html>
