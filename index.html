@@ -36,6 +36,17 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 .r{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--bd)}.r span{color:var(--mu)}.r b{font-weight:600}
 .src{font-size:11px;color:var(--mu);text-align:right;margin-top:8px}
 .note{font-size:12px;color:var(--mu);margin:10px 2px}
+.sec{margin:26px 2px 10px;border-left:4px solid var(--ac);padding-left:12px}.sec small{display:block;font-size:11px;font-weight:700;color:var(--ac);letter-spacing:.06em}.sec h2{margin:2px 0 0;font-size:22px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.hd h3{margin:0;font-size:15px}.hd h3 small{font-weight:400;font-size:11px;color:var(--mu)}
+#hm{position:relative;height:640px;margin-top:10px;overflow:hidden;border-radius:6px}
+.hmg{position:absolute;border:1.5px solid var(--card);overflow:hidden}.hmg>b{position:absolute;left:4px;top:1px;font-size:11px;white-space:nowrap}
+.hmt{position:absolute;border:1px solid var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;line-height:1.15;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.25);transition:background .6s}.hmt b{font-weight:700}.hmt i{font-style:normal;font-size:.75em}.hmt:hover{outline:2px solid var(--tx);z-index:2}
+#tip{position:fixed;display:none;z-index:50;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.12);pointer-events:none;width:210px}
+.lgd{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}.lgd span{font-size:11px;color:#fff;padding:3px 8px;border-radius:4px}
+.ft2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--mu);margin-top:8px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fc{height:300px;margin-top:8px;position:relative}.fv{font-size:12px;color:var(--mu);margin-top:2px}.fv b{color:var(--tx)}
+@media(max-width:900px){.g2{grid-template-columns:1fr}#hm{height:520px}}
 @media(max-width:900px){.b{grid-template-columns:1fr}.m{border-right:0}#c{height:400px}.sd{border-top:1px solid var(--bd)}}
 </style>
 </head>
@@ -50,7 +61,18 @@ main{max-width:1500px;margin:0 auto;padding:14px}
   <div class="sd" id="sd"></div>
  </div>
 </div>
-<div class="note">Giá tự cập nhật mỗi 10 giây trong giờ giao dịch. Không phải khuyến nghị đầu tư.</div>
+<div class="sec"><small>BẢN ĐỒ NHIỆT</small><h2>Cổ phiếu sàn HOSE</h2></div>
+<div class="card"><div class="hd"><h3>Bản đồ nhiệt HOSE <small id="hmsub">(Kích thước theo vốn hóa)</small></h3><div class="g" id="hmb"><button data-h="mc" class="on">Vốn hóa</button><button data-h="gt">GT giao dịch</button></div></div>
+<div id="hm"></div><div class="lgd" id="hmlg"></div><div class="ft2"><span id="hmtm"></span><span>Nguồn: HOSE, VNDirect, Trung Anh Invest tổng hợp</span></div></div>
+<div class="sec"><small>DÒNG TIỀN</small><h2>Khối ngoại và độ rộng thị trường</h2></div>
+<div class="g2">
+<div class="card"><div class="hd"><h3>Khối ngoại mua bán ròng trên HOSE <small>(Tỷ đồng)</small></h3></div><div class="fv" id="fv1"></div><div class="fc" id="f1"></div></div>
+<div class="card"><div class="hd"><h3>Độ rộng thị trường HOSE <small>(Số mã)</small></h3></div><div class="fv" id="fv2"></div><div class="fc" id="f2"></div></div>
+<div class="card"><div class="hd"><h3>Khối ngoại mua và bán trên HOSE <small>(Tỷ đồng)</small></h3></div><div class="fv" id="fv3"></div><div class="fc" id="f3"></div></div>
+<div class="card"><div class="hd"><h3>Khối ngoại mua bán ròng lũy kế trên HOSE <small>(Tỷ đồng, từ 2018)</small></h3></div><div class="fv" id="fv4"></div><div class="fc" id="f4"></div></div>
+</div><div class="ft2"><span></span><span>Nguồn: HOSE, VNDirect, Trung Anh Invest tổng hợp</span></div>
+<div id="tip"></div>
+<div class="note">Biểu đồ, bản đồ nhiệt và dòng tiền tự cập nhật trong giờ giao dịch (10–15 giây một lần). Không phải khuyến nghị đầu tư.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
 <script>
@@ -71,7 +93,8 @@ let D={},INTRA={},intraOK=null,CH=[],last=null;
 
 /* ---------- dữ liệu ---------- */
 async function getJ(u){const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()}
-async function hist(code){if(D[code])return D[code];
+const HP={};function hist(code){return HP[code]||(HP[code]=hist0(code))}
+async function hist0(code){if(D[code])return D[code];
  const j=await getJ(`${API}?sort=date&q=code:${code}~date:gte:2017-01-01&size=5000&page=1`);
  const rows=j.data.sort((a,b)=>a.date<b.date?-1:1);return D[code]=rows}
 async function intra(code,res){const k=code+res;const to=Math.floor(Date.now()/1e3),from=to-86400*(res=="1"?7:res=="5"?30:res=="15"?60:180);
@@ -176,6 +199,72 @@ async function tick(){if(!main)return;try{
  else{try{const N=await intra(S.s,S.tf),t0=B[B.length-1].time;for(const nb of N){if(nb.time<t0)continue;if(nb.time==t0)Object.assign(B[B.length-1],nb);else B.push(nb);
   cs.update({time:nb.time,open:nb.open,high:nb.high,low:nb.low,close:nb.close});vs&&vs.update({time:nb.time,value:nb.vol,color:(nb.close>=nb.open?UP():DN())+"66"})}}catch(e){}}
  main.__show(B.length-1);side(r,rows[rows.length-2].close)}catch(e){$("st").className="";$("stt").textContent="Mất kết nối, đang thử lại…"}}
+
+/* ---------- Bản đồ nhiệt HOSE (trực tiếp) ---------- */
+const IC={"0500":"Dầu khí","1300":"Hóa chất","1700":"Tài nguyên Cơ bản","2300":"Xây dựng và Vật liệu","2700":"Hàng & Dịch vụ Công nghiệp","3300":"Ô tô và phụ tùng","3500":"Thực phẩm và đồ uống","3700":"Hàng cá nhân & Gia dụng","4500":"Y tế","5300":"Bán lẻ","5500":"Truyền thông","5700":"Du lịch và Giải trí","6500":"Viễn thông","7500":"Điện, nước & xăng dầu khí đốt","8300":"Ngân hàng","8500":"Bảo hiểm","8600":"Bất động sản","8700":"Dịch vụ tài chính","9500":"Công nghệ Thông tin"};
+const F4="https://api-finfo.vndirect.com.vn/v4/";
+let HM={mode:"mc",grp:{},nm:{},mc:{},px:{},tm:"",ok:false},hmLay="";
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+function hcol(p,f){if(f==1)return"#9b4dbd";if(f==-1)return"#2f9bc4";if(Math.abs(p)<5e-5)return"#d9b13f";const t=Math.min(Math.abs(p)/.05,1),a=p>0?[168,214,186]:[241,172,163],b=p>0?[26,128,84]:[196,48,40];return`rgb(${a.map((c,k)=>Math.round(c+(b[k]-c)*t))})`}
+$("hmlg").innerHTML=[["Sàn",0,-1],["−5%",-.05],["−3%",-.03],["−1%",-.01],["Tham chiếu",0],["+1%",.01],["+3%",.03],["+5%",.05],["Trần",0,1]].map(q=>`<span style="background:${hcol(q[1],q[2])}">${q[0]}</span>`).join("");
+function sqz(v0,x,y,w,h){const out=[],tot=v0.reduce((a,b)=>a+b,0);if(!tot)return v0.map(()=>[x,y,0,0]);const v=v0.map(a=>a*w*h/tot);let i=0;
+ const worst=(r,s)=>{const l=Math.min(w,h),mx=Math.max(...r),mn=Math.min(...r);return Math.max(l*l*mx/(s*s),s*s/(l*l*mn))};
+ while(i<v.length){let row=[v[i]],s=v[i],j=i+1;while(j<v.length){const r2=[...row,v[j]],s2=s+v[j];if(worst(r2,s2)<=worst(row,s)){row=r2;s=s2;j++}else break}
+  if(w>=h){const cw=s/h;let cy=y;row.forEach(a=>{const ch=a/cw;out.push([x,cy,cw,ch]);cy+=ch});x+=cw;w-=cw}else{const rh=s/w;let cx=x;row.forEach(a=>{const aw=a/rh;out.push([cx,y,aw,rh]);cx+=aw});y+=rh;h-=rh}i=j}return out}
+async function hmInit(){const [ic,st]=await Promise.all([getJ(F4+"industry_classification?q=industryLevel:2&size=100"),getJ(F4+"stocks?q=floor:HOSE~type:STOCK&fields=code,shortName&size=1000")]);
+ ic.data.forEach(x=>(x.codeList||"").split(",").forEach(c=>HM.grp[c]=IC[x.industryCode]||x.vietnameseName));st.data.forEach(x=>HM.nm[x.code]=x.shortName||"");
+ const codes=st.data.map(x=>x.code),ps=[];for(let i=0;i<codes.length;i+=60)ps.push(getJ(F4+"ratios/latest?filter=ratioCode:MARKETCAP&where=code:"+codes.slice(i,i+60).join(",")+"&order=reportDate&fields=code,value&size=100"));
+ (await Promise.all(ps)).forEach(j=>j.data.forEach(r=>HM.mc[r.code]=r.value/1e9));
+ HM.ok=true}
+async function hmTick(){if(!HM.ok)return;const j=await getJ(F4+"stock_prices?sort=date:desc&q=floor:HOSE~type:STOCK&size=1000&page=1&fields=code,date,time,close,adClose,pctChange,nmValue,ceilingPrice,floorPrice");
+ const d=j.data.reduce((m,r)=>r.date>m?r.date:m,"");HM.px={};let tm="";
+ j.data.forEach(r=>{if(r.date!=d||HM.px[r.code])return;HM.px[r.code]={p:(r.pctChange||0)/100,pr:r.adClose,gt:(r.nmValue||0)/1e9,f:r.close>=r.ceilingPrice?1:r.close<=r.floorPrice?-1:0};if(r.time>tm)tm=r.time});
+ HM.tm=`Phiên ${d.split("-").reverse().join("/")} · lúc ${tm.slice(0,5)}`;hmDraw()}
+function hmDraw(force){const el=$("hm"),W=el.clientWidth,H=el.clientHeight,G={};$("hmtm").textContent=HM.tm;
+ for(const c in HM.px){const q=HM.px[c],sz=HM.mode=="mc"?HM.mc[c]:q.gt;if(!(sz>0))continue;const g=HM.grp[c]||"Khác";(G[g]=G[g]||[]).push({c,...q,mc:HM.mc[c],v:sz})}
+ let gs=Object.entries(G).map(([g,it])=>({g,it:it.sort((a,b)=>b.v-a.v),v:it.reduce((a,b)=>a+b.v,0)})).sort((a,b)=>b.v-a.v);
+ const key=HM.mode+W+H+gs.map(g=>g.g+g.it.map(t=>t.c).join()).join("|");
+ if(!force&&key==hmLay){/* chỉ đổi màu và số */gs.forEach(g=>g.it.forEach(t=>{const e=el.querySelector(`[data-c="${t.c}"]`);if(!e)return;e.style.background=hcol(t.p,t.f);const i=e.querySelector("i");if(i)i.textContent=(t.p>0?"+":"")+nf(t.p*100)+"%"}));return}
+ hmLay=key;const rs=sqz(gs.map(x=>x.v),0,0,W,H);let o="";
+ gs.forEach((g,k)=>{const r=rs[k],lb=r[3]>40&&r[2]>50?16:0;o+=`<div class="hmg" style="left:${r[0]}px;top:${r[1]}px;width:${r[2]}px;height:${r[3]}px">${lb?`<b>${esc(g.g)}</b>`:""}`;
+  const tr=sqz(g.it.map(x=>x.v),0,lb,r[2],r[3]-lb);g.it.forEach((t,j)=>{const q=tr[j],fs=Math.max(9,Math.min(22,Math.sqrt(q[2]*q[3])/4.2)),show=q[2]>26&&q[3]>18;
+   o+=`<div class="hmt" data-c="${t.c}" style="left:${q[0]}px;top:${q[1]}px;width:${q[2]}px;height:${q[3]}px;background:${hcol(t.p,t.f)};font-size:${fs}px">${show?`<b>${t.c}</b>`+(q[3]>fs*2.4?`<i>${t.p>0?"+":""}${nf(t.p*100)}%</i>`:""):""}</div>`});o+="</div>"});el.innerHTML=o}
+$("hm").addEventListener("mousemove",e=>{const t=e.target.closest(".hmt"),tip=$("tip");if(!t){tip.style.display="none";return}const c=t.dataset.c,q=HM.px[c];if(!q)return;
+ tip.innerHTML=`<b>${c}</b> ${esc(HM.nm[c]||"")}<br>Giá: ${bn(q.pr*1000)} · <span style="color:${hcol(q.p,q.f)}">${q.p>0?"+":""}${nf(q.p*100)}%</span><br>GT khớp lệnh: ${nf(q.gt,1)} tỷ<br>Vốn hóa: ${bn(HM.mc[c])} tỷ`;
+ let x=e.clientX+14,y=e.clientY+14;if(x+220>innerWidth)x-=240;if(y+100>innerHeight)y-=110;tip.style.cssText=`display:block;left:${x}px;top:${y}px`});
+$("hm").addEventListener("mouseleave",()=>$("tip").style.display="none");
+$("hmb").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(!b)return;HM.mode=b.dataset.h;$("hmb").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b));$("hmsub").textContent=HM.mode=="mc"?"(Kích thước theo vốn hóa)":"(Kích thước theo giá trị giao dịch)";hmDraw(1)});
+addEventListener("resize",()=>{clearTimeout(window.__r);window.__r=setTimeout(()=>hmDraw(1),150)});
+
+/* ---------- Dòng tiền (trực tiếp) ---------- */
+let FL={};
+function fchart(id){const el=$(id),mu=css("--mu"),bd=css("--bd");const c=LightweightCharts.createChart(el,{autoSize:true,layout:{background:{type:"solid",color:"transparent"},textColor:mu,fontSize:11,fontFamily:"Aptos,Segoe UI,Arial,sans-serif",attributionLogo:false},grid:{vertLines:{color:bd},horzLines:{color:bd}},rightPriceScale:{borderColor:bd},timeScale:{borderColor:bd,rightOffset:2},localization:{locale:"vi-VN",priceFormatter:p=>bn(p)},crosshair:{mode:0}});return c}
+function rng1y(c,n){c.timeScale().setVisibleLogicalRange({from:Math.max(0,n-250),to:n+2})}
+async function flInit(){const [fr,mk]=await Promise.all([getJ(F4+"foreigns?sort=tradingDate&q=code:VNINDEX~tradingDate:gte:2018-01-01&size=5000&page=1"),hist("VNINDEX")]);
+ FL.fr=fr.data.sort((a,b)=>a.tradingDate<b.tradingDate?-1:1);FL.mk=mk;const up=UP(),dn=DN();
+ FL.c1=fchart("f1");FL.s1=FL.c1.addHistogramSeries({priceLineVisible:false,lastValueVisible:true});
+ FL.c2=fchart("f2");FL.s2u=FL.c2.addHistogramSeries({color:up,priceLineVisible:false,lastValueVisible:false});FL.s2d=FL.c2.addHistogramSeries({color:dn,priceLineVisible:false,lastValueVisible:false});
+ FL.c3=fchart("f3");FL.s3b=FL.c3.addHistogramSeries({color:"#3d7f8a",priceLineVisible:false,lastValueVisible:false});FL.s3s=FL.c3.addHistogramSeries({color:"#e08a2e",priceLineVisible:false,lastValueVisible:false});
+ FL.c4=fchart("f4");FL.s4=FL.c4.addAreaSeries({lineColor:"#c05a30",topColor:"#c05a3055",bottomColor:"#c05a3005",lineWidth:2,priceLineVisible:false});
+ flSet(true)}
+function flSet(first){const fr=FL.fr,mk=FL.mk,up=UP(),dn=DN();let cum=0;
+ FL.s1.setData(fr.map(r=>({time:r.tradingDate,value:r.netVal/1e9,color:r.netVal>=0?up:dn})));
+ FL.s3b.setData(fr.map(r=>({time:r.tradingDate,value:r.buyVal/1e9})));FL.s3s.setData(fr.map(r=>({time:r.tradingDate,value:-r.sellVal/1e9})));
+ FL.s4.setData(fr.map(r=>({time:r.tradingDate,value:(cum+=r.netVal/1e9)})));
+ FL.s2u.setData(mk.map(r=>({time:r.date,value:r.advances||0})));FL.s2d.setData(mk.map(r=>({time:r.date,value:-(r.declines||0)})));
+ if(first){rng1y(FL.c1,fr.length);rng1y(FL.c3,fr.length);rng1y(FL.c2,mk.length);FL.c4.timeScale().fitContent()}
+ const f=fr[fr.length-1],m=mk[mk.length-1],dd=s=>s.split("-").reverse().join("/");
+ $("fv1").innerHTML=`Phiên ${dd(f.tradingDate)}: <b style="color:${f.netVal>=0?up:dn}">${f.netVal>=0?"mua ròng":"bán ròng"} ${bn(Math.abs(f.netVal/1e9))} tỷ</b>`;
+ $("fv2").innerHTML=`Phiên ${dd(m.date)}: <b style="color:${up}">${m.advances|0} tăng</b> · <b style="color:${dn}">${m.declines|0} giảm</b> · ${m.noChange|0} đứng giá`;
+ $("fv3").innerHTML=`Phiên ${dd(f.tradingDate)}: mua <b>${bn(f.buyVal/1e9)}</b> · bán <b>${bn(f.sellVal/1e9)}</b> tỷ`;
+ $("fv4").innerHTML=`Lũy kế đến ${dd(f.tradingDate)}: <b>${bn(cum)}</b> tỷ`}
+async function flTick(){if(!FL.fr)return;const j=await getJ(F4+"foreigns?sort=tradingDate:desc&q=code:VNINDEX&size=1&page=1"),r=j.data[0],fr=FL.fr;
+ if(!r)return;if(fr[fr.length-1].tradingDate==r.tradingDate)fr[fr.length-1]=r;else fr.push(r);
+ const mk=FL.mk,k=await getJ(F4+"vnmarket_prices?sort=date&q=code:VNINDEX&size=1&page=1"),m=k.data[0];if(m){if(mk[mk.length-1].date==m.date)mk[mk.length-1]=m;else mk.push(m)}flSet(false)}
+
+hmInit().then(hmTick).catch(e=>$("hmtm").textContent="Không lấy được dữ liệu bản đồ nhiệt");
+flInit().catch(e=>$("fv1").textContent="Không lấy được dữ liệu dòng tiền");
+setInterval(()=>{if(document.hidden)return;hmTick().catch(()=>{});flTick().catch(()=>{})},15000);
 draw().then(()=>{tick();setInterval(()=>{if(!document.hidden)tick()},10000)});
 }
 </script>
