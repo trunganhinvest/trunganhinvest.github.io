@@ -46,6 +46,9 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 .lgd{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}.lgd span{font-size:11px;color:#fff;padding:3px 8px;border-radius:4px}
 .ft2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--mu);margin-top:8px}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.fc{height:300px;margin-top:8px;position:relative}.fv{font-size:12px;color:var(--mu);margin-top:2px}.fv b{color:var(--tx)}
+.bl{margin-top:10px}.br{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;align-items:center;gap:8px;font-size:12px;padding:3px 0}.br b{font-weight:700}.br em{font-style:normal;text-align:right;font-weight:600}
+.bt{height:16px;border-radius:3px}.bh{font-size:12px;font-weight:700;color:var(--mu);margin:10px 0 2px}
+.dv{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 58px;align-items:center;gap:6px;font-size:12px;padding:3px 0}.dv .l{display:flex;justify-content:flex-end}.dv .r{display:flex}.dv b{font-weight:700}.dv em{font-style:normal;text-align:right;font-weight:600}
 @media(max-width:900px){.g2{grid-template-columns:1fr}#hm{height:520px}}
 @media(max-width:900px){.b{grid-template-columns:1fr}.m{border-right:0}#c{height:400px}.sd{border-top:1px solid var(--bd)}}
 </style>
@@ -64,6 +67,10 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 <div class="sec"><small>BẢN ĐỒ NHIỆT</small><h2>Cổ phiếu sàn HOSE</h2></div>
 <div class="card"><div class="hd"><h3>Bản đồ nhiệt HOSE <small id="hmsub">(Kích thước theo vốn hóa)</small></h3><div class="g" id="hmb"><button data-h="mc" class="on">Vốn hóa</button><button data-h="gt">GT giao dịch</button></div></div>
 <div id="hm"></div><div class="lgd" id="hmlg"></div><div class="ft2"><span id="hmtm"></span><span>Nguồn: HOSE, VNDirect, Trung Anh Invest tổng hợp</span></div></div>
+<div class="g2" style="margin-top:14px">
+<div class="card"><div class="hd"><h3>Cổ phiếu tăng mạnh nhất và giảm mạnh nhất HOSE <small>(%, GT khớp lệnh từ 1 tỷ đồng)</small></h3></div><div class="bl" id="mv"></div></div>
+<div class="card"><div class="hd"><h3>Cổ phiếu tác động lên VN-Index <small>(Điểm)</small></h3></div><div class="bl" id="im"></div></div>
+</div>
 <div class="sec"><small>DÒNG TIỀN</small><h2>Khối ngoại và độ rộng thị trường</h2></div>
 <div class="g2">
 <div class="card"><div class="hd"><h3>Khối ngoại mua bán ròng trên HOSE <small>(Tỷ đồng)</small></h3></div><div class="fv" id="fv1"></div><div class="fc" id="f1"></div></div>
@@ -216,7 +223,7 @@ async function hmInit(){const M=window.HMETA;if(!M)throw new Error("meta");for(c
 async function hmTick(){if(!HM.ok)return;const j=await getJ(F4+"stock_prices?sort=date:desc&q=floor:HOSE~type:STOCK&size=1000&page=1&fields=code,date,time,close,adClose,pctChange,nmValue,ceilingPrice,floorPrice");
  const d=j.data.reduce((m,r)=>r.date>m?r.date:m,"");HM.px={};let tm="";
  j.data.forEach(r=>{if(r.date!=d||HM.px[r.code])return;if(HM.sh[r.code])HM.mc[r.code]=HM.sh[r.code]*r.adClose*1000/1e9;HM.px[r.code]={p:(r.pctChange||0)/100,pr:r.adClose,gt:(r.nmValue||0)/1e9,f:r.close>=r.ceilingPrice?1:r.close<=r.floorPrice?-1:0};if(r.time>tm)tm=r.time});
- HM.tm=`Phiên ${d.split("-").reverse().join("/")} · lúc ${tm.slice(0,5)}`;hmDraw()}
+ HM.tm=`Phiên ${d.split("-").reverse().join("/")} · lúc ${tm.slice(0,5)}`;hmDraw();movers()}
 function hmDraw(force){const el=$("hm"),W=el.clientWidth,H=el.clientHeight,G={};$("hmtm").textContent=HM.tm;
  for(const c in HM.px){if(!HM.sh[c])continue;const q=HM.px[c],sz=HM.mode=="mc"?HM.mc[c]:q.gt;if(!(sz>0))continue;const g=HM.grp[c]||"Khác";(G[g]=G[g]||[]).push({c,...q,mc:HM.mc[c],v:sz})}
  let gs=Object.entries(G).map(([g,it])=>({g,it:it.sort((a,b)=>b.v-a.v),v:it.reduce((a,b)=>a+b.v,0)})).sort((a,b)=>b.v-a.v);
@@ -232,6 +239,20 @@ $("hm").addEventListener("mousemove",e=>{const t=e.target.closest(".hmt"),tip=$(
 $("hm").addEventListener("mouseleave",()=>$("tip").style.display="none");
 $("hmb").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(!b)return;HM.mode=b.dataset.h;$("hmb").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b));$("hmsub").textContent=HM.mode=="mc"?"(Kích thước theo vốn hóa)":"(Kích thước theo giá trị giao dịch)";hmDraw(1)});
 addEventListener("resize",()=>{clearTimeout(window.__r);window.__r=setTimeout(()=>hmDraw(1),150)});
+
+/* ---------- Tăng/giảm mạnh nhất và tác động lên VN-Index ---------- */
+function movers(){const L=[];for(const c in HM.px){const q=HM.px[c];if(HM.sh[c]&&q.gt>=1)L.push({c,...q})}
+ const up=L.filter(x=>x.p>0).sort((a,b)=>b.p-a.p).slice(0,10),dn=L.filter(x=>x.p<0).sort((a,b)=>a.p-b.p).slice(0,10),mx=Math.max(.07,...up.map(x=>x.p),...dn.map(x=>-x.p));
+ const row=x=>`<div class="br"><b>${x.c}</b><div><div class="bt" style="width:${Math.max(2,Math.abs(x.p)/mx*100)}%;background:${hcol(x.p,x.f)}"></div></div><em style="color:${hcol(x.p,x.f)}">${x.p>0?"+":""}${nf(x.p*100)}%</em></div>`;
+ $("mv").innerHTML=`<div class="bh">Tăng mạnh nhất</div>${up.map(row).join("")||'<div class="fv">Chưa có mã tăng</div>'}<div class="bh">Giảm mạnh nhất</div>${dn.map(row).join("")||'<div class="fv">Chưa có mã giảm</div>'}`;
+ /* tác động: phần vốn hóa tăng/giảm của từng mã quy ra điểm VN-Index */
+ const rows=D.VNINDEX;if(!rows||rows.length<2)return;const idxRef=rows[rows.length-2].close;let capRef=0;const E=[];
+ for(const c in HM.px){const q=HM.px[c],sh=HM.sh[c];if(!sh||!q.pr)continue;const ref=q.pr/(1+q.p);capRef+=sh*ref;E.push({c,d:sh*(q.pr-ref)})}
+ if(!capRef)return;E.forEach(x=>x.v=x.d/capRef*idxRef);
+ const pos=E.filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,10),neg=E.filter(x=>x.v<0).sort((a,b)=>a.v-b.v).slice(0,10),m2=Math.max(...pos.map(x=>x.v),...neg.map(x=>-x.v),.01),up2=UP(),dn2=DN();
+ const r2=(x,col)=>`<div class="br"><b>${x.c}</b><div><div class="bt" style="width:${Math.max(2,Math.abs(x.v)/m2*100)}%;background:${col}"></div></div><em style="color:${col}">${x.v>0?"+":""}${nf(x.v)}</em></div>`;
+ const sp=pos.reduce((a,b)=>a+b.v,0),sn=neg.reduce((a,b)=>a+b.v,0);
+ $("im").innerHTML=`<div class="bh">Kéo chỉ số tăng nhiều nhất <span style="font-weight:400">(10 mã: +${nf(sp)} điểm)</span></div>${pos.map(x=>r2(x,up2)).join("")||'<div class="fv">Chưa có mã</div>'}<div class="bh">Kéo chỉ số giảm nhiều nhất <span style="font-weight:400">(10 mã: ${nf(sn)} điểm)</span></div>${neg.map(x=>r2(x,dn2)).join("")}`}
 
 /* ---------- Dòng tiền (trực tiếp) ---------- */
 let FL={};
