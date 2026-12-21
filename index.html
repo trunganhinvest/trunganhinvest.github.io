@@ -71,15 +71,8 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 <div class="card"><div class="hd"><h3>Cổ phiếu tăng mạnh nhất và giảm mạnh nhất HOSE <small>(%, GT khớp lệnh từ 1 tỷ đồng)</small></h3></div><div class="bl" id="mv"></div></div>
 <div class="card"><div class="hd"><h3>Cổ phiếu tác động lên VN-Index <small>(Điểm)</small></h3></div><div class="bl" id="im"></div></div>
 </div>
-<div class="sec"><small>DÒNG TIỀN</small><h2>Khối ngoại và độ rộng thị trường</h2></div>
-<div class="g2">
-<div class="card"><div class="hd"><h3>Khối ngoại mua bán ròng trên HOSE <small>(Tỷ đồng)</small></h3></div><div class="fv" id="fv1"></div><div class="fc" id="f1"></div></div>
-<div class="card"><div class="hd"><h3>Độ rộng thị trường HOSE <small>(Số mã)</small></h3></div><div class="fv" id="fv2"></div><div class="fc" id="f2"></div></div>
-<div class="card"><div class="hd"><h3>Khối ngoại mua và bán trên HOSE <small>(Tỷ đồng)</small></h3></div><div class="fv" id="fv3"></div><div class="fc" id="f3"></div></div>
-<div class="card"><div class="hd"><h3>Khối ngoại mua bán ròng lũy kế trên HOSE <small>(Tỷ đồng, từ 2018)</small></h3></div><div class="fv" id="fv4"></div><div class="fc" id="f4"></div></div>
-</div><div class="ft2"><span></span><span>Nguồn: HOSE, VNDirect, Trung Anh Invest tổng hợp</span></div>
 <div id="tip"></div>
-<div class="note">Biểu đồ, bản đồ nhiệt và dòng tiền tự cập nhật trong giờ giao dịch (10–15 giây một lần). Không phải khuyến nghị đầu tư.</div>
+<div class="note">Biểu đồ và bản đồ nhiệt tự cập nhật trong giờ giao dịch (10–15 giây một lần). Không phải khuyến nghị đầu tư.</div>
 </main>
 <script src="hose_meta.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
@@ -281,8 +274,7 @@ async function flTick(){if(!FL.fr)return;const j=await getJ(F4+"foreigns?sort=tr
  const mk=FL.mk,k=await getJ(F4+"vnmarket_prices?sort=date&q=code:VNINDEX&size=1&page=1"),m=k.data[0];if(m){if(mk[mk.length-1].date==m.date)mk[mk.length-1]=m;else mk.push(m)}flSet(false)}
 
 hmInit().then(hmTick).catch(e=>$("hmtm").textContent="Không lấy được dữ liệu bản đồ nhiệt");
-flInit().catch(e=>$("fv1").textContent="Không lấy được dữ liệu dòng tiền");
-setInterval(()=>{if(document.hidden)return;hmTick().catch(()=>{});flTick().catch(()=>{})},15000);
+setInterval(()=>{if(document.hidden)return;hmTick().catch(()=>{})},15000);
 draw().then(()=>{tick();setInterval(()=>{if(!document.hidden)tick()},10000)});
 }
 </script>
