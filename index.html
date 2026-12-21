@@ -169,12 +169,13 @@ async function tick(){if(!main)return;try{
  $("st").className="on";$("stt").textContent=inSession()?"Trực tiếp":"Ngoài giờ giao dịch";
  const rows=D[S.s];if(!rows)return;
  if(rows[rows.length-1].date==r.date)rows[rows.length-1]=r;else rows.push(r);
- if(last&&last.time==r.time&&last.date==r.date)return;last=r;
+ if(last&&last.time==r.time&&last.date==r.date&&!/^\d/.test(S.tf))return;last=r;
  const B=main.__B,intr=/^\d/.test(S.tf);
  if(!intr){const nb=agg(rows.slice(-40),S.tf).pop();const b=B[B.length-1];
   if(b.time==nb.time||(S.tf!="D"&&b.k==nb.k)){Object.assign(b,{high:nb.high,low:nb.low,close:nb.close,vol:nb.vol,open:b.time==nb.time?nb.open:b.open})}else B.push(nb);
   const z=B[B.length-1];cs.update({time:z.time,open:z.open,high:z.high,low:z.low,close:z.close});vs&&vs.update({time:z.time,value:z.vol,color:(z.close>=z.open?UP():DN())+"66"})}
- else{const z=B[B.length-1];z.close=r.close;z.high=Math.max(z.high,r.close);z.low=Math.min(z.low,r.close);cs.update({time:z.time,open:z.open,high:z.high,low:z.low,close:z.close})}
+ else{try{const N=await intra(S.s,S.tf),t0=B[B.length-1].time;for(const nb of N){if(nb.time<t0)continue;if(nb.time==t0)Object.assign(B[B.length-1],nb);else B.push(nb);
+  cs.update({time:nb.time,open:nb.open,high:nb.high,low:nb.low,close:nb.close});vs&&vs.update({time:nb.time,value:nb.vol,color:(nb.close>=nb.open?UP():DN())+"66"})}}catch(e){}}
  main.__show(B.length-1);side(r,rows[rows.length-2].close)}catch(e){$("st").className="";$("stt").textContent="Mất kết nối, đang thử lại…"}}
 draw().then(()=>{tick();setInterval(()=>{if(!document.hidden)tick()},10000)});
 }
