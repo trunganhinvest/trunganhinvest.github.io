@@ -85,8 +85,8 @@ main{max-width:1500px;margin:0 auto;padding:14px}
  <div class="card mb"><div class="hd"><h3>Top tự doanh mua bán ròng HOSE <small>(Tỷ đồng, phiên gần nhất)</small></h3></div><div class="dt2"><div class="bl" id="tdu"></div><div class="bl" id="tdd"></div></div></div>
 </div>
 <div class="pn" id="p-tk" hidden><div class="g2">
- <div class="card"><div class="hd"><h3>Khối lượng khớp lệnh VN-Index trong phiên <small>(Triệu cổ phiếu, tích lũy)</small></h3></div><div class="fv" id="tks"></div><div class="fc" id="tkc"></div></div>
- <div class="card"><div class="hd"><h3>Thanh khoản HOSE so với trung bình <small>(%)</small></h3><div class="g" id="tkb"><button data-n="20" class="on">20 phiên</button><button data-n="50">50 phiên</button><button data-n="100">100 phiên</button></div></div><div class="fv" id="tkr"></div><div class="fc" id="tkm"></div></div>
+ <div class="card"><div class="hd"><h3>Thanh khoản trong phiên <small>(Triệu cổ phiếu khớp lệnh, cộng dồn)</small></h3><div class="g" id="tkx"><button data-s="VNINDEX" class="on">HSX</button><button data-s="HNX">HNX</button><button data-s="UPCOM">UPCOM</button></div></div><div class="fv" id="tks"></div><div class="fc" id="tkc"></div></div>
+ <div class="card"><div class="hd"><h3>Thanh khoản HOSE và trung bình <small>(Tỷ đồng)</small></h3><div class="g" id="tkb"><button data-n="20" class="on">20 phiên</button><button data-n="50">50 phiên</button><button data-n="100">100 phiên</button><button data-n="200">200 phiên</button></div></div><div class="fv" id="tkr"></div><div class="fc" id="tkm"></div></div>
 </div></div>
 <div class="ft2"><span></span><span>Nguồn: HOSE, VNDirect, Trung Anh Invest tổng hợp</span></div>
 <div id="tip"></div>
@@ -311,20 +311,25 @@ async function tdInit(){const j=await getJ(F4+"proprietary_trading?q=code:VNINDE
  const t=await getJ(F4+"proprietary_trading?q=date:"+z.date+"~floor:HOSE~type:STOCK&sort=netVal:desc&size=1000&fields=code,netVal"),L=t.data.filter(x=>x.netVal).map(x=>[x.code,x.netVal/1e9]);
  bars("tdu","Mua ròng nhiều nhất",L.filter(x=>x[1]>0).slice(0,10),UP());bars("tdd","Bán ròng nhiều nhất",L.filter(x=>x[1]<0).sort((a,b)=>a[1]-b[1]).slice(0,10),DN())}
 /* thanh khoản trong phiên: hôm nay so với hôm qua (KL khớp lệnh tích lũy theo phút) */
-async function tkTick(){const to=Math.floor(Date.now()/1e3),j=await getJ(`${DC}?resolution=1&symbol=VNINDEX&from=${to-86400*7}&to=${to}`);if(j.s!="ok")return;
+let TKS="VNINDEX";
+async function tkTick(){const to=Math.floor(Date.now()/1e3),j=await getJ(`${DC}?resolution=1&symbol=${TKS}&from=${to-86400*7}&to=${to}`);if(j.s!="ok")return;
  const B={};j.t.forEach((t,i)=>{const d=new Date((t+7*3600)*1e3).toISOString(),k=d.slice(0,10);(B[k]=B[k]||[]).push([d.slice(11,16),j.v[i]])});const ks=Object.keys(B).sort();if(ks.length<2)return;
  const base="2000-01-01T",cum=a=>{let s=0;return a.map(x=>({time:Math.floor(Date.parse(base+x[0]+":00Z")/1e3),value:(s+=x[1])/1e6}))};
  const td=cum(B[ks[ks.length-1]]),yd=cum(B[ks[ks.length-2]]);
- if(!DTX.tk){const c=lc("tkc");c.applyOptions({timeScale:{timeVisible:true,secondsVisible:false,borderColor:css("--bd")},localization:{locale:"vi-VN",priceFormatter:p=>nf(p,0)}});DTX.tk=c;DTX.tkY=c.addLineSeries({color:"#7a8ea8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});DTX.tkT=c.addAreaSeries({lineColor:css("--ac"),topColor:css("--ac")+"44",bottomColor:css("--ac")+"05",lineWidth:2,priceLineVisible:false})}
+ if(!DTX.tk){const c=lc("tkc");c.applyOptions({timeScale:{timeVisible:true,secondsVisible:false,borderColor:css("--bd")},localization:{locale:"vi-VN",priceFormatter:p=>nf(p,0)}});DTX.tk=c;
+  DTX.tkT=c.addAreaSeries({lineColor:"#a3c43a",topColor:"#a3c43acc",bottomColor:"#a3c43a99",lineWidth:2,priceLineVisible:false,lastValueVisible:true});
+  DTX.tkY=c.addLineSeries({color:"#4a6fdc",lineWidth:2,priceLineVisible:false,lastValueVisible:false})}
  DTX.tkY.setData(yd);DTX.tkT.setData(td);DTX.tk.timeScale().fitContent();
  const lt=td[td.length-1],yAt=yd.filter(x=>x.time<=lt.time).pop(),ch=yAt?lt.value/yAt.value-1:null;
- $("tks").innerHTML=`<span style="color:${css("--ac")}">■</span> Hôm nay (${dmy(ks[ks.length-1])}) <b>${nf(lt.value,1)}</b> triệu cp · <span style="color:#7a8ea8">■</span> hôm qua cùng giờ <b>${yAt?nf(yAt.value,1):"—"}</b>`+(ch==null?"":` · <b style="color:${ch>=0?UP():DN()}">${ch>=0?"+":""}${nf(ch*100,1)}%</b>`)}
+ $("tks").innerHTML=`<span style="color:#a3c43a">■</span> Hôm nay (${dmy(ks[ks.length-1])}) <b>${nf(lt.value,1)}</b> triệu cp · <span style="color:#4a6fdc">■</span> hôm qua cùng giờ <b>${yAt?nf(yAt.value,1):"—"}</b>`+(ch==null?"":` · <b style="color:${ch>=0?UP():DN()}">${ch>=0?"+":""}${nf(ch*100,1)}%</b>`)}
+$("tkx").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;TKS=b.dataset.s;$("tkx").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b));tkTick().catch(()=>{})});
 let TKN=20;
-function tkMa(){const R=D.VNINDEX;if(!R)return;const v=R.map(r=>(r.accumulatedVal||0)/1e9),out=[];
- for(let i=TKN;i<R.length;i++){let s=0;for(let j=i-TKN;j<i;j++)s+=v[j];out.push({time:R[i].date,value:(v[i]/(s/TKN)-1)*100})}
- if(!DTX.tm){DTX.tm=lc("tkm");DTX.tmS=DTX.tm.addHistogramSeries({priceLineVisible:false,lastValueVisible:false});DTX.tm.applyOptions({localization:{locale:"vi-VN",priceFormatter:p=>nf(p,0)+"%"}})}
- DTX.tmS.setData(out.filter(x=>isFinite(x.value)).map(x=>({...x,color:x.value>=0?UP():DN()})));if(!DTX.tmR){DTX.tm.timeScale().setVisibleLogicalRange({from:out.length-250,to:out.length+2});DTX.tmR=1}
- const z=out[out.length-1];if(!isFinite(z.value))return;$("tkr").innerHTML=`Phiên ${dmy(R[R.length-1].date)}: <b>${bn(v[v.length-1])}</b> tỷ đồng, <b style="color:${z.value>=0?UP():DN()}">${z.value>=0?"+":""}${nf(z.value,1)}%</b> so với trung bình ${TKN} phiên`}
+function tkMa(){const R=D.VNINDEX;if(!R)return;const v=R.map(r=>(r.accumulatedVal||0)/1e9),L=[],M=[];
+ for(let i=0;i<R.length;i++){L.push({time:R[i].date,value:v[i]});if(i>=TKN-1){let s=0;for(let j=i-TKN+1;j<=i;j++)s+=v[j];M.push({time:R[i].date,value:s/TKN})}}
+ if(!DTX.tm){DTX.tm=lc("tkm");DTX.tmL=DTX.tm.addLineSeries({color:css("--ac"),lineWidth:1.5,priceLineVisible:false,lastValueVisible:true});DTX.tmM=DTX.tm.addLineSeries({color:"#3d7f8a",lineWidth:2,priceLineVisible:false,lastValueVisible:true})}
+ DTX.tmL.setData(L);DTX.tmM.setData(M);if(!DTX.tmR){DTX.tm.timeScale().setVisibleLogicalRange({from:L.length-250,to:L.length+2});DTX.tmR=1}
+ const a=v[v.length-1],m=M[M.length-1].value,ch=a/m-1;
+ $("tkr").innerHTML=`<span style="color:${css("--ac")}">■</span> Phiên ${dmy(R[R.length-1].date)}: <b>${bn(a)}</b> tỷ · <span style="color:#3d7f8a">■</span> trung bình ${TKN} phiên <b>${bn(m)}</b> tỷ · <b style="color:${ch>=0?UP():DN()}">${ch>=0?"+":""}${nf(ch*100,1)}%</b>`}
 $("tkb").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;TKN=+b.dataset.n;$("tkb").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b));tkMa()});
 /* biểu đồ ở thẻ đang ẩn chỉ dựng khi mở thẻ lần đầu (biểu đồ dựng lúc ẩn bị lỗi kích thước) */
 const DTI={td:()=>tdInit().catch(()=>{$("tds").textContent="Không lấy được dữ liệu tự doanh"}),
