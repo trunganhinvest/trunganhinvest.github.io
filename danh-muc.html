@@ -50,7 +50,9 @@ function read(raw){try{
   return{a:j.a,s:j.s,vn:+j.v,m}}catch(e){return null}}
 const get=async u=>{const r=await fetch(u,{cache:"no-store"});if(!r.ok)throw new Error(r.status);return r.json()};
 let raw=location.hash.slice(1),D=raw&&read(raw);
-if(D){try{localStorage.setItem(KEY,raw)}catch(e){}}else{try{raw=localStorage.getItem(KEY)||"";D=raw&&read(raw)}catch(e){}}
+try{localStorage.removeItem(KEY)}catch(e){}
+/* chỉ giữ trong thẻ đang mở, xóa khỏi thanh địa chỉ để không chép nhầm link cho người khác */
+if(D){try{sessionStorage.setItem(KEY,raw);history.replaceState(null,"",location.pathname)}catch(e){}}else{try{raw=sessionStorage.getItem(KEY)||"";D=raw&&read(raw)}catch(e){}}
 addEventListener("hashchange",()=>location.reload());
 if(!D){$("st").hidden=true;$("m").innerHTML='<div class="card no"><h2>Chưa có danh mục để hiển thị</h2><p>Mở trang này bằng nút "Danh mục trực tiếp" trên web Trung Anh Invest.</p></div>'}
 else{

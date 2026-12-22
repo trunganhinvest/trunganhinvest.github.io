@@ -101,7 +101,7 @@ const RG=[["1d","1 ngày",0,1],["5d","5 ngày",0,5],["1m","1 tháng",1],["3m","3
 let S={s:"VNINDEX",tf:"D",rg:"1y",log:false,ind:{ma20:1,ma50:1,vol:1,rsi:0,macd:0}};
 try{Object.assign(S,JSON.parse(localStorage.getItem("tai-bd")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("tai-bd",JSON.stringify(S))}catch(e){}};
-try{if(localStorage.getItem("tai-dm"))document.getElementById("ndm").hidden=false}catch(e){}
+try{if(sessionStorage.getItem("tai-dm"))document.getElementById("ndm").hidden=false}catch(e){}
 const $=i=>document.getElementById(i),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const UP=()=>css("--up"),DN=()=>css("--dn");
 const nf=(v,d=2)=>v==null||isNaN(v)?"—":Number(v).toLocaleString("vi-VN",{minimumFractionDigits:d,maximumFractionDigits:d});
