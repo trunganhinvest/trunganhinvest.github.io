@@ -3,14 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Biểu đồ thị trường · Trung Anh Invest</title>
+<title>Thị trường trực tiếp · Trung Anh Invest</title>
 <style>
-:root{--bg:#fbf8f4;--card:#fffefc;--tx:#2b2420;--mu:#8a7d72;--bd:#efe6dc;--ac:#c05a30;--up:#26a17b;--dn:#e0483e;--ref:#c9a227;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#1c1613;--card:#251d19;--tx:#f1e7dd;--mu:#a2907f;--bd:#3a2e27;--ac:#e08a5c;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Aptos,"Segoe UI",Arial,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--bd);background:var(--card)}
-header b{color:var(--ac);font-size:18px;letter-spacing:.02em}
+body{margin:0;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.45}
 #st{font-size:12px;color:var(--mu);display:flex;align-items:center;gap:6px}#st i{width:8px;height:8px;border-radius:50%;background:var(--mu)}#st.on i{background:var(--up);animation:p 1.6s infinite}
 @keyframes p{50%{opacity:.3}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
@@ -36,7 +32,7 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 .r{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid var(--bd)}.r span{color:var(--mu)}.r b{font-weight:600}
 .src{font-size:11px;color:var(--mu);text-align:right;margin-top:8px}
 .note{font-size:12px;color:var(--mu);margin:10px 2px}
-.sec{margin:26px 2px 10px;border-left:4px solid var(--ac);padding-left:12px}.sec small{display:block;font-size:11px;font-weight:700;color:var(--ac);letter-spacing:.06em}.sec h2{margin:2px 0 0;font-size:22px}
+.sec{margin:26px 2px 10px}.sec small{display:none}.sec h2{margin:2px 0 0;font-size:22px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.hd h3{margin:0;font-size:15px}.hd h3 small{font-weight:400;font-size:11px;color:var(--mu)}
 #hm{position:relative;height:640px;margin-top:10px;overflow:hidden;border-radius:6px}
@@ -49,15 +45,16 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 .bl{margin-top:10px}.br{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;align-items:center;gap:8px;font-size:12px;padding:3px 0}.br b{font-weight:700}.br em{font-style:normal;text-align:right;font-weight:600}
 .bt{height:16px;border-radius:3px}.bh{font-size:12px;font-weight:700;color:var(--mu);margin:10px 0 2px}
 .dv{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 58px;align-items:center;gap:6px;font-size:12px;padding:3px 0}.dv .l{display:flex;justify-content:flex-end}.dv .r{display:flex}.dv b{font-weight:700}.dv em{font-style:normal;text-align:right;font-weight:600}
-.dtt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.dtt button{font:inherit;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;padding:9px 20px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}.dtt button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.dtt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.dtt button{font:inherit;font-size:15px;padding:10px 16px;min-height:44px;border-radius:9px;border:1px solid #dfe3e9;background:#fff;color:#536176;cursor:pointer}.dtt button.on{background:linear-gradient(105deg,#f0dbd2,#f8ebe5 55%,#fffaf7);border-color:#dcb9aa;color:#873a2a;font-weight:600}
 .pn[hidden]{display:none}.dt2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.fc2{height:340px;margin-top:8px}.mb{margin-bottom:14px}
 @media(max-width:800px){.dt2{grid-template-columns:1fr}}
 @media(max-width:900px){.g2{grid-template-columns:1fr}#hm{height:520px}}
 @media(max-width:900px){.b{grid-template-columns:1fr}.m{border-right:0}#c{height:400px}.sd{border-top:1px solid var(--bd)}}
 </style>
+<link rel="stylesheet" href="ta.css">
 </head>
 <body>
-<header><b>TRUNG ANH INVEST</b><span id="st"><i></i><span id="stt">Đang kết nối…</span></span></header>
+<header><img src="trung-anh-invest.svg" width="248" height="44" alt="Trung Anh Invest"><nav aria-label="Mục"><a class="on" href="./" aria-current="page">Thị trường</a><a href="danh-muc.html" id="ndm" hidden>Danh mục đầu tư</a></nav><span id="st"><i></i><span id="stt">Đang kết nối…</span></span></header>
 <main>
 <div class="w">
  <div class="bar" id="bar"></div>
@@ -69,7 +66,7 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 </div>
 <div class="sec"><small>BẢN ĐỒ NHIỆT</small><h2>Cổ phiếu sàn HOSE</h2></div>
 <div class="card"><div class="hd"><h3>Bản đồ nhiệt HOSE <small id="hmsub">(Kích thước theo vốn hóa)</small></h3><div class="g" id="hmb"><button data-h="mc" class="on">Vốn hóa</button><button data-h="gt">GT giao dịch</button></div></div>
-<div id="hm"></div><div class="lgd" id="hmlg"></div><div class="ft2"><span id="hmtm"></span><span>Nguồn: HOSE, VNDirect, Trung Anh Invest tổng hợp</span></div></div>
+<div id="hm"></div><div class="lgd" id="hmlg"></div><div class="ft2"><span id="hmtm"></span><span>Nguồn: HOSE, Trung Anh Invest tổng hợp</span></div></div>
 <div class="g2" style="margin-top:14px">
 <div class="card"><div class="hd"><h3>Cổ phiếu tăng mạnh nhất và giảm mạnh nhất HOSE <small>(%, GT khớp lệnh từ 1 tỷ đồng)</small></h3></div><div class="bl" id="mv"></div></div>
 <div class="card"><div class="hd"><h3>Cổ phiếu tác động lên VN-Index <small>(Điểm)</small></h3></div><div class="bl" id="im"></div></div>
@@ -78,22 +75,22 @@ main{max-width:1500px;margin:0 auto;padding:14px}
 <div class="dtt" id="dtt"><button data-p="kn" class="on">Khối ngoại</button><button data-p="td">Tự doanh</button><button data-p="tk">Thanh khoản</button></div>
 <div class="pn" id="p-kn">
  <div class="card mb"><div class="hd"><h3>Top khối ngoại mua bán ròng HOSE <small>(Tỷ đồng)</small></h3></div><div class="fv" id="kns"></div><div class="dt2"><div class="bl" id="knu"></div><div class="bl" id="knd"></div></div></div>
- <div class="card mb"><div class="hd"><h3>Giá trị giao dịch của khối ngoại trên HOSE <small>(Tỷ đồng)</small></h3></div><div class="fv">Cột xanh: mua · phần cam phía trên: bán</div><div class="fc2" id="knc"></div></div>
+ <div class="card mb"><div class="hd"><h3>Giá trị giao dịch của khối ngoại trên HOSE <small>(Tỷ đồng)</small></h3></div><div class="fv">Cột xanh: mua · phần đỏ phía trên: bán</div><div class="fc2" id="knc"></div></div>
 </div>
 <div class="pn" id="p-td" hidden>
  <div class="card mb"><div class="hd"><h3>Tự doanh mua bán ròng trên HOSE <small>(Tỷ đồng)</small></h3></div><div class="fv" id="tds"></div><div class="fc2" id="tdc"></div></div>
  <div class="card mb"><div class="hd"><h3>Top tự doanh mua bán ròng HOSE <small>(Tỷ đồng, phiên gần nhất)</small></h3></div><div class="dt2"><div class="bl" id="tdu"></div><div class="bl" id="tdd"></div></div></div>
 </div>
 <div class="pn" id="p-tk" hidden><div class="g2">
- <div class="card"><div class="hd"><h3>Thanh khoản trong phiên <small>(Triệu cổ phiếu khớp lệnh, cộng dồn)</small></h3><div class="g" id="tkx"><button data-s="VNINDEX" class="on">HSX</button><button data-s="HNX">HNX</button><button data-s="UPCOM">UPCOM</button></div></div><div class="fv" id="tks"></div><div class="fc" id="tkc"></div></div>
+ <div class="card"><div class="hd"><h3>Thanh khoản trong phiên <small>(Triệu cổ phiếu khớp lệnh, cộng dồn)</small></h3><div class="g" id="tkx"><button data-s="VNINDEX" class="on">HOSE</button><button data-s="HNX">HNX</button><button data-s="UPCOM">UPCOM</button></div></div><div class="fv" id="tks"></div><div class="fc" id="tkc"></div></div>
  <div class="card"><div class="hd"><h3>Thanh khoản HOSE và trung bình <small>(Tỷ đồng)</small></h3><div class="g" id="tkb"><button data-n="20" class="on">20 phiên</button><button data-n="50">50 phiên</button><button data-n="100">100 phiên</button><button data-n="200">200 phiên</button></div></div><div class="fv" id="tkr"></div><div class="fc" id="tkm"></div></div>
 </div></div>
-<div class="ft2"><span></span><span>Nguồn: HOSE, VNDirect, Trung Anh Invest tổng hợp</span></div>
+<div class="ft2"><span></span><span>Nguồn: HOSE, Trung Anh Invest tổng hợp</span></div>
 <div id="tip"></div>
 <div class="note">Biểu đồ, bản đồ nhiệt, khối ngoại và thanh khoản tự cập nhật trong giờ giao dịch (10–20 giây một lần). Không phải khuyến nghị đầu tư.</div>
 </main>
 <script src="hose_meta.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.3/dist/lightweight-charts.standalone.production.js"></script>
+<script src="lightweight-charts-4.2.3.js"></script>
 <script>
 {
 const API="https://api-finfo.vndirect.com.vn/v4/vnmarket_prices",DC="https://dchart-api.vndirect.com.vn/dchart/history";
@@ -104,6 +101,7 @@ const RG=[["1d","1 ngày",0,1],["5d","5 ngày",0,5],["1m","1 tháng",1],["3m","3
 let S={s:"VNINDEX",tf:"D",rg:"1y",log:false,ind:{ma20:1,ma50:1,vol:1,rsi:0,macd:0}};
 try{Object.assign(S,JSON.parse(localStorage.getItem("tai-bd")||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem("tai-bd",JSON.stringify(S))}catch(e){}};
+try{if(localStorage.getItem("tai-dm"))document.getElementById("ndm").hidden=false}catch(e){}
 const $=i=>document.getElementById(i),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const UP=()=>css("--up"),DN=()=>css("--dn");
 const nf=(v,d=2)=>v==null||isNaN(v)?"—":Number(v).toLocaleString("vi-VN",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -150,7 +148,7 @@ function side(r,prev){const nm=SYM.find(q=>q[0]==S.s)[1],ch=r.close-prev,col=ch>
   ["GT khớp lệnh (tỷ)",bn(r.nmValue/1e9)],["GT thỏa thuận (tỷ)",bn(r.ptValue/1e9)],["Tổng GT (tỷ)",bn(r.accumulatedVal/1e9)],
   ["Tăng / Giảm",`<span style="color:${UP()}">${r.advances|0}</span> / <span style="color:${DN()}">${r.declines|0}</span>`],["Đứng giá",r.noChange|0],["Trần / Sàn",(r.ceilingStocks|0)+" / "+(r.floorStocks|0)]];
  $("sd").innerHTML=`<div class="nm">Chỉ số ${nm}</div><div class="px" style="color:${col}">${nf(r.close)}</div><div class="ch" style="color:${col}">${ch>=0?"+":""}${nf(ch)} / ${ch>=0?"+":""}${nf(pct)}%</div><div id="mini"></div>
- <div class="stt">GIAO DỊCH</div>${rows.map(x=>`<div class="r"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}<div class="src">Nguồn: HOSE, HNX, VNDirect, Trung Anh Invest tổng hợp</div>`;
+ <div class="stt">GIAO DỊCH</div>${rows.map(x=>`<div class="r"><span>${x[0]}</span><b>${x[1]}</b></div>`).join("")}<div class="src">Nguồn: HOSE, HNX, Trung Anh Invest tổng hợp</div>`;
  $("tm").textContent=`Phiên ${r.date.split("-").reverse().join("/")} · lúc ${(r.time||"").slice(0,8)}`;
  miniDraw(prev)}
 async function miniDraw(prev){const el=$("mini");if(!el)return;let B=INTRA[S.s+"1"];
@@ -274,7 +272,7 @@ async function flInit(){const [fr,mk]=await Promise.all([getJ(F4+"foreigns?sort=
  FL.c1=fchart("f1");FL.s1=FL.c1.addHistogramSeries({priceLineVisible:false,lastValueVisible:true});
  FL.c2=fchart("f2");FL.s2u=FL.c2.addHistogramSeries({color:up,priceLineVisible:false,lastValueVisible:false});FL.s2d=FL.c2.addHistogramSeries({color:dn,priceLineVisible:false,lastValueVisible:false});
  FL.c3=fchart("f3");FL.s3b=FL.c3.addHistogramSeries({color:"#3d7f8a",priceLineVisible:false,lastValueVisible:false});FL.s3s=FL.c3.addHistogramSeries({color:"#e08a2e",priceLineVisible:false,lastValueVisible:false});
- FL.c4=fchart("f4");FL.s4=FL.c4.addAreaSeries({lineColor:"#c05a30",topColor:"#c05a3055",bottomColor:"#c05a3005",lineWidth:2,priceLineVisible:false});
+ FL.c4=fchart("f4");FL.s4=FL.c4.addAreaSeries({lineColor:"#a0473c",topColor:"#a0473c55",bottomColor:"#a0473c05",lineWidth:2,priceLineVisible:false});
  flSet(true)}
 function flSet(first){const fr=FL.fr,mk=FL.mk,up=UP(),dn=DN();let cum=0;
  FL.s1.setData(fr.map(r=>({time:r.tradingDate,value:r.netVal/1e9,color:r.netVal>=0?up:dn})));
@@ -303,7 +301,7 @@ async function knTick(){const [a,b]=await Promise.all([getJ(F4+"foreigns?q=code:
  const n=v.netVal/1e9;$("kns").innerHTML=`Phiên ${dmy(v.tradingDate)}: mua <b>${bn(v.buyVal/1e9)}</b> · bán <b>${bn(v.sellVal/1e9)}</b> · <b style="color:${n>=0?UP():DN()}">${n>=0?"mua ròng":"bán ròng"} ${bn(Math.abs(n))}</b> tỷ đồng`;
  if(DTX.kn&&v.buyVal!=null&&v.sellVal!=null){const t={time:v.tradingDate};DTX.knT.update({...t,value:(v.buyVal+v.sellVal)/1e9});DTX.knB.update({...t,value:v.buyVal/1e9})}}
 async function knInit(){const j=await getJ(F4+"foreigns?sort=tradingDate&q=code:VNINDEX~tradingDate:gte:2018-01-01&size=5000&page=1"),r=j.data.filter(x=>x.buyVal!=null&&x.sellVal!=null).sort((a,b)=>a.tradingDate<b.tradingDate?-1:1);
- const c=lc("knc");DTX.kn=c;DTX.knT=c.addHistogramSeries({color:"#e08a2e",priceLineVisible:false,lastValueVisible:false});DTX.knB=c.addHistogramSeries({color:"#3d7f8a",priceLineVisible:false,lastValueVisible:false});
+ const c=lc("knc");DTX.kn=c;DTX.knT=c.addHistogramSeries({color:"#a0473c",priceLineVisible:false,lastValueVisible:false});DTX.knB=c.addHistogramSeries({color:"#3d7f8a",priceLineVisible:false,lastValueVisible:false});
  DTX.knT.setData(r.map(x=>({time:x.tradingDate,value:(x.buyVal+x.sellVal)/1e9})));DTX.knB.setData(r.map(x=>({time:x.tradingDate,value:x.buyVal/1e9})));c.timeScale().setVisibleLogicalRange({from:r.length-250,to:r.length+2})}
 async function tdInit(){const j=await getJ(F4+"proprietary_trading?q=code:VNINDEX~date:gte:2018-01-01&sort=date&size=5000&fields=date,netVal,buyingVal,sellingVal"),r=j.data.filter(x=>x.netVal!=null).sort((a,b)=>a.date<b.date?-1:1);if(!r.length)return;
  const c=lc("tdc"),h=c.addHistogramSeries({priceLineVisible:false,lastValueVisible:false});h.setData(r.map(x=>({time:x.date,value:x.netVal/1e9,color:x.netVal>=0?UP():DN()})));c.timeScale().setVisibleLogicalRange({from:r.length-250,to:r.length+2});
@@ -317,11 +315,11 @@ async function tkTick(){const to=Math.floor(Date.now()/1e3),j=await getJ(`${DC}?
  const base="2000-01-01T",cum=a=>{let s=0;return a.map(x=>({time:Math.floor(Date.parse(base+x[0]+":00Z")/1e3),value:(s+=x[1])/1e6}))};
  const td=cum(B[ks[ks.length-1]]),yd=cum(B[ks[ks.length-2]]);
  if(!DTX.tk){const c=lc("tkc");c.applyOptions({timeScale:{timeVisible:true,secondsVisible:false,borderColor:css("--bd")},localization:{locale:"vi-VN",priceFormatter:p=>nf(p,0)}});DTX.tk=c;
-  DTX.tkT=c.addAreaSeries({lineColor:"#a3c43a",topColor:"#a3c43acc",bottomColor:"#a3c43a99",lineWidth:2,priceLineVisible:false,lastValueVisible:true});
-  DTX.tkY=c.addLineSeries({color:"#4a6fdc",lineWidth:2,priceLineVisible:false,lastValueVisible:false})}
+  DTX.tkT=c.addAreaSeries({lineColor:"#a0473c",topColor:"#a0473c55",bottomColor:"#a0473c08",lineWidth:2,priceLineVisible:false,lastValueVisible:true});
+  DTX.tkY=c.addLineSeries({color:"#3d7f8a",lineWidth:2,priceLineVisible:false,lastValueVisible:false})}
  DTX.tkY.setData(yd);DTX.tkT.setData(td);DTX.tk.timeScale().fitContent();
  const lt=td[td.length-1],yAt=yd.filter(x=>x.time<=lt.time).pop(),ch=yAt?lt.value/yAt.value-1:null;
- $("tks").innerHTML=`<span style="color:#a3c43a">■</span> Hôm nay (${dmy(ks[ks.length-1])}) <b>${nf(lt.value,1)}</b> triệu cp · <span style="color:#4a6fdc">■</span> hôm qua cùng giờ <b>${yAt?nf(yAt.value,1):"—"}</b>`+(ch==null?"":` · <b style="color:${ch>=0?UP():DN()}">${ch>=0?"+":""}${nf(ch*100,1)}%</b>`)}
+ $("tks").innerHTML=`<span style="color:#a0473c">■</span> Hôm nay (${dmy(ks[ks.length-1])}) <b>${nf(lt.value,1)}</b> triệu cp · <span style="color:#3d7f8a">■</span> hôm qua cùng giờ <b>${yAt?nf(yAt.value,1):"—"}</b>`+(ch==null?"":` · <b style="color:${ch>=0?UP():DN()}">${ch>=0?"+":""}${nf(ch*100,1)}%</b>`)}
 $("tkx").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;TKS=b.dataset.s;$("tkx").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b));tkTick().catch(()=>{})});
 let TKN=20;
 function tkMa(){const R=D.VNINDEX;if(!R)return;const v=R.map(r=>(r.accumulatedVal||0)/1e9),L=[],M=[];
